@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Travel Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .bookings-section {
+            padding: 15rem 9% 5rem; /* space for sticky header */
+            min-height: 80vh;
+            background: var(--bg-color);
+        }
+        
+        .bookings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(35rem, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .booking-card {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: var(--box-shadow);
+            border: var(--border);
+            transition: .3s;
+            position: relative;
+        }
+        .booking-card:hover {
+            transform: translateY(-.5rem);
+            box-shadow: 0 1rem 2rem rgba(0,0,0,.2);
+        }
+
+        .booking-card h3 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .booking-card p {
+            font-size: 1.6rem;
+            color: var(--light-color);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .booking-card p strong {
+            color: var(--black);
+        }
+        
+        .booking-card .icon-head {
+            color: var(--orange);
+            font-size: 3rem;
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+        }
+        
+        .no-data {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--light-color);
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header active">
+        <a href="{{ url_for('home') }}" class="logo"><span>T</span>RAVEL</a>
+
+        <nav class="navbar">
+            <a href="{{ url_for('home') }}#home">Home</a>
+            <a href="{{ url_for('home') }}#book">Book</a>
+            <a href="{{ url_for('home') }}#packages">Packages</a>
+            <a href="{{ url_for('home') }}#services">Services</a>
+            <a href="{{ url_for('view_bookings') }}" style="color: var(--orange); font-weight: bold;">My Bookings</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+
+        <div class="icons">
+            <span style="color: #fff; font-size: 1.5rem; margin-left: 1rem;">Hi, {{ current_user.split('@')[0] }}!</span>
+        </div>
+    </header>
+
+    <section class="bookings-section">
+        <h1 class="heading">
+            <span>M</span><span>Y</span>
+            <span class="space"></span>
+            <span>B</span><span>O</span><span>O</span><span>K</span><span>I</span><span>N</span><span>G</span><span>S</span>
+        </h1>
+
+        {% if bookings|length > 0 %}
+        <div class="bookings-grid">
+            {% for booking in bookings %}
+            <div class="booking-card">
+                <i class="fas fa-plane-departure icon-head"></i>
+                <h3>{{ booking.destination }}</h3>
+                <p><strong>Guests:</strong> {{ booking.guests }}</p>
+                <p><strong>Arrival:</strong> {{ booking.arrival_date }}</p>
+                <p><strong>Leaving:</strong> {{ booking.leaving_date }}</p>
+                <p><strong>Booking ID:</strong> #TRV-{{ '%04d' % booking.id }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-data">
+            <i class="fas fa-suitcase-rolling" style="font-size: 5rem; color: #ccc; margin-bottom: 2rem;"></i>
+            <p>You have no bookings yet. Time to plan an adventure!</p>
+            <a href="{{ url_for('home') }}#book" class="btn" style="margin-top: 2rem;">Book Now</a>
+        </div>
+        {% endif %}
+    </section>
+
+    <footer class="footer">
+        <h1 class="credit" style="border: none; margin: 0;"> created by <span>Antigravity</span> | all rights reserved </h1>
+    </footer>
+
+</body>
+</html>
